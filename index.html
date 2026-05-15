@@ -1,0 +1,404 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.pres{background:#0f172a;width:100%;min-height:700px;font-family:var(--font-sans);color:#f1f5f9;position:relative;overflow:hidden}
+.slide{display:none;opacity:0;transition:opacity .45s ease;padding:2.5rem 2.5rem 5rem;min-height:700px;flex-direction:column}
+.slide.active{display:flex;opacity:1}
+.slide.fade-in{animation:fadeIn .45s ease forwards}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.slide-tag{font-size:11px;font-weight:500;letter-spacing:.1em;color:#475569;text-transform:uppercase;margin-bottom:.75rem}
+.slide-title{font-size:26px;font-weight:500;color:#f1f5f9;margin-bottom:.5rem;line-height:1.3}
+.slide-sub{font-size:14px;color:#64748b;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:0.5px solid rgba(255,255,255,.08)}
+.nav-bar{position:absolute;bottom:0;left:0;right:0;height:56px;background:#0a1122;border-top:0.5px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:space-between;padding:0 2rem}
+.nav-btn{background:rgba(255,255,255,.06);border:0.5px solid rgba(255,255,255,.15);color:#94a3b8;font-size:13px;padding:8px 20px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:background .2s}
+.nav-btn:hover{background:rgba(255,255,255,.12);color:#f1f5f9}
+.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+.counter{font-size:13px;color:#64748b;display:flex;align-items:center;gap:8px}
+.dot-row{display:flex;gap:5px}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.15);cursor:pointer;transition:background .2s}
+.dot.on{background:#E31E24}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:1.25rem}
+.kpi{background:rgba(255,255,255,.05);border:0.5px solid rgba(255,255,255,.1);border-radius:12px;padding:.9rem 1.1rem}
+.kpi-lbl{font-size:11px;color:#64748b;margin-bottom:4px}
+.kpi-val{font-size:22px;font-weight:500}
+.kpi-d{font-size:12px;margin-top:3px}
+.up{color:#4ade80}.dn{color:#f87171}
+.b23{color:#005696}.b25{color:#E31E24}
+.ratio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-bottom:1rem}
+.card{background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.1);border-radius:14px;padding:1.1rem}
+.card-hdr{display:flex;align-items:center;gap:9px;margin-bottom:.65rem}
+.ci{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ci-liq{background:rgba(56,189,248,.15);color:#38bdf8}
+.ci-lev{background:rgba(251,146,60,.15);color:#fb923c}
+.ci-cov{background:rgba(167,139,250,.15);color:#a78bfa}
+.ci-gp{background:rgba(52,211,153,.15);color:#34d399}
+.ci-np{background:rgba(34,211,238,.15);color:#22d3ee}
+.ci-roa{background:rgba(251,191,36,.15);color:#fbbf24}
+.ci-roe{background:rgba(244,114,182,.15);color:#f472b6}
+.ct{font-size:13px;font-weight:500;color:#e2e8f0}
+.rc{display:flex;gap:14px;margin-bottom:.6rem}
+.ry{flex:1}
+.ry-lbl{font-size:11px;color:#64748b;margin-bottom:3px}
+.rv{font-size:20px;font-weight:500}
+.bw{margin:.4rem 0 .6rem}
+.bt{background:rgba(255,255,255,.08);border-radius:4px;height:7px;overflow:hidden;margin-bottom:5px}
+.bf{height:100%;border-radius:4px}
+.bf23{background:#005696}
+.bf25{background:#E31E24}
+.blbl{display:flex;justify-content:space-between;font-size:10px;color:#475569}
+.cm{background:rgba(255,255,255,.04);border-left:2px solid rgba(148,163,184,.25);border-radius:0 6px 6px 0;padding:.45rem .7rem;font-size:12px;color:#94a3b8;font-style:italic;line-height:1.5}
+.cm-warn{border-left-color:rgba(248,113,113,.45)}
+.cm-ok{border-left-color:rgba(74,222,128,.4)}
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem}
+.tag{background:rgba(56,189,248,.1);color:#38bdf8;font-size:11px;padding:3px 9px;border-radius:999px;border:0.5px solid rgba(56,189,248,.3)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.str-card{background:rgba(74,222,128,.06);border:0.5px solid rgba(74,222,128,.25);border-radius:14px;padding:1.1rem}
+.str-ttl{font-size:13px;font-weight:500;color:#86efac;margin-bottom:.65rem;display:flex;align-items:center;gap:7px}
+.ri-card{background:rgba(248,113,113,.06);border:0.5px solid rgba(248,113,113,.25);border-radius:14px;padding:1.1rem}
+.ri-ttl{font-size:13px;font-weight:500;color:#fca5a5;margin-bottom:.65rem;display:flex;align-items:center;gap:7px}
+.li{display:flex;gap:7px;font-size:12px;color:#94a3b8;margin-bottom:.45rem;line-height:1.55;align-items:flex-start}
+.dot-g{width:5px;height:5px;border-radius:50%;background:#4ade80;margin-top:5px;flex-shrink:0}
+.dot-r{width:5px;height:5px;border-radius:50%;background:#f87171;margin-top:5px;flex-shrink:0}
+.verdict-box{background:rgba(34,197,94,.07);border:0.5px solid rgba(34,197,94,.3);border-radius:14px;padding:1.25rem;margin-bottom:1rem}
+.vttl{font-size:16px;font-weight:500;color:#4ade80;margin-bottom:.5rem;display:flex;align-items:center;gap:8px}
+.vbody{font-size:13px;color:#94a3b8;line-height:1.7}
+.monitor-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:.75rem}
+.mon{background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.1);border-radius:10px;padding:.75rem;font-size:12px;color:#94a3b8;text-align:center}
+.mon i{font-size:18px;display:block;margin-bottom:.35rem;color:#64748b}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:1rem}
+.hero-logo{width:72px;height:72px;border-radius:50%;background:#E31E24;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:500;color:#fff;margin-bottom:1.5rem}
+.hero-title{font-size:32px;font-weight:500;color:#f1f5f9;margin-bottom:.5rem}
+.hero-sub{font-size:15px;color:#64748b;margin-bottom:1.5rem}
+.hero-badge{background:rgba(227,30,36,.15);color:#fca5a5;font-size:12px;padding:5px 16px;border-radius:999px;border:0.5px solid rgba(227,30,36,.4)}
+.timeline{display:flex;flex-direction:column;gap:12px;margin-top:.5rem}
+.tl-item{display:flex;gap:14px;align-items:flex-start}
+.tl-dot{width:32px;height:32px;border-radius:50%;background:rgba(227,30,36,.15);border:0.5px solid rgba(227,30,36,.4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:#fca5a5;flex-shrink:0}
+.tl-body{padding-top:4px}
+.tl-yr{font-size:12px;color:#475569;margin-bottom:2px}
+.tl-txt{font-size:13px;color:#cbd5e1;line-height:1.5}
+.legend{display:flex;gap:16px;margin-bottom:.75rem;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:5px;font-size:12px;color:#94a3b8}
+.leg-sq{width:10px;height:10px;border-radius:2px}
+.concl-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:1rem}
+.concl-card{background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.1);border-radius:12px;padding:1rem}
+.concl-lbl{font-size:11px;color:#64748b;margin-bottom:.4rem;display:flex;align-items:center;gap:6px}
+.concl-val{font-size:20px;font-weight:500;color:#f1f5f9;margin-bottom:.25rem}
+.concl-trend{font-size:12px}
+</style>
+
+<div class="pres" id="pres">
+<h2 class="sr-only">Obour Land Food Industries — 12-slide financial presentation, 2023 vs 2025</h2>
+
+<div class="slide active fade-in" id="s1">
+  <div class="hero">
+    <div class="hero-logo">OL</div>
+    <div class="slide-tag" style="margin-bottom:.5rem">Financial Economics Project</div>
+    <div class="hero-title">Obour Land Food Industries</div>
+    <div class="hero-sub">Comparative Financial Analysis — 2023 vs 2025</div>
+    <div class="hero-badge"><i class="ti ti-building" aria-hidden="true" style="margin-right:5px"></i>EGX Listed · Est. 1997 · Egypt</div>
+  </div>
+</div>
+
+<div class="slide" id="s2">
+  <div class="slide-tag">Slide 2 — Company profile</div>
+  <div class="slide-title">About Obour Land</div>
+  <div class="slide-sub">History, operations &amp; market position</div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot">1997</div><div class="tl-body"><div class="tl-yr">Founded</div><div class="tl-txt">Established in Obour City, Egypt. Initial focus on white cheese and fresh dairy products.</div></div></div>
+    <div class="tl-item"><div class="tl-dot">2000s</div><div class="tl-body"><div class="tl-yr">Expansion phase</div><div class="tl-txt">Extended product range to processed cheese, vegetable fats, and juices — diversifying revenue streams.</div></div></div>
+    <div class="tl-item"><div class="tl-dot">2010s</div><div class="tl-body"><div class="tl-yr">Technology &amp; exports</div><div class="tl-txt">Invested in modern production lines, expanded exports to 44+ countries across Africa, Middle East, and Europe.</div></div></div>
+    <div class="tl-item"><div class="tl-dot">2016</div><div class="tl-body"><div class="tl-yr">EGX listing</div><div class="tl-txt">Listed on the Egyptian Exchange — marking a new phase of transparency and strategic capital access.</div></div></div>
+    <div class="tl-item"><div class="tl-dot">Now</div><div class="tl-body"><div class="tl-yr">2025 position</div><div class="tl-txt">One of Egypt's leading food manufacturers, pursuing aggressive debt-funded growth and product innovation.</div></div></div>
+  </div>
+  <div class="tag-row"><span class="tag">White Cheese</span><span class="tag">Dairy</span><span class="tag">Processed Cheese</span><span class="tag">Vegetable Fats</span><span class="tag">Juices</span><span class="tag">44+ Export Countries</span></div>
+</div>
+
+<div class="slide" id="s3">
+  <div class="slide-tag">Slide 3 — Growth highlights</div>
+  <div class="slide-title">Revenue &amp; profit growth</div>
+  <div class="slide-sub">2023 vs 2025 — top-line performance</div>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-lbl">Revenue 2023</div><div class="kpi-val b23">EGP 7.20B</div></div>
+    <div class="kpi"><div class="kpi-lbl">Revenue 2025</div><div class="kpi-val b25">EGP 11.12B</div><div class="kpi-d up">↑ 54.5%</div></div>
+    <div class="kpi"><div class="kpi-lbl">Net Profit 2023</div><div class="kpi-val b23">EGP 470.7M</div></div>
+    <div class="kpi"><div class="kpi-lbl">Net Profit 2025</div><div class="kpi-val b25">EGP 854.2M</div><div class="kpi-d up">↑ 81.5%</div></div>
+  </div>
+  <div class="legend"><div class="leg"><div class="leg-sq" style="background:#005696"></div>2023</div><div class="leg"><div class="leg-sq" style="background:#E31E24"></div>2025</div></div>
+  <div style="position:relative;width:100%;height:220px">
+    <canvas id="c3" role="img" aria-label="Bar chart: Revenue grew from 7.20B to 11.12B; Net Profit from 470.7M to 854.2M">Revenue 2023: 7.20B, 2025: 11.12B. Profit 2023: 470.7M, 2025: 854.2M.</canvas>
+  </div>
+</div>
+
+<div class="slide" id="s4">
+  <div class="slide-tag">Slide 4 — Liquidity ratios</div>
+  <div class="slide-title">Liquidity analysis</div>
+  <div class="slide-sub">Current ratio &amp; acid-test ratio — ability to meet short-term obligations</div>
+  <div class="ratio-grid">
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-liq"><i class="ti ti-droplet" aria-hidden="true"></i></div><div class="ct">Current ratio</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">1.34</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">1.0</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:100%"></div></div><div class="bt"><div class="bf bf25" style="width:74.6%"></div></div><div class="blbl"><span>2023: 1.34</span><span>2025: 1.0</span></div></div>
+      <div class="cm cm-warn">Fell to exactly 1.0 — barely covers short-term liabilities. Liquidity cushion has fully eroded; financial safety is at a critical low.</div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-liq"><i class="ti ti-flask" aria-hidden="true"></i></div><div class="ct">Acid-test ratio (quick ratio)</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">0.79</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">0.36</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:100%"></div></div><div class="bt"><div class="bf bf25" style="width:45.6%"></div></div><div class="blbl"><span>2023: 0.79</span><span>2025: 0.36</span></div></div>
+      <div class="cm cm-warn">Alarming 54% collapse — company cannot meet immediate obligations without liquidating inventory. Severe short-term cash flow pressure.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s5">
+  <div class="slide-tag">Slide 5 — Financial leverage ratios (1/2)</div>
+  <div class="slide-title">Leverage analysis — debt structure</div>
+  <div class="slide-sub">Debt-to-equity &amp; debt-to-total assets — funding mix and risk exposure</div>
+  <div class="ratio-grid">
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-lev"><i class="ti ti-scale" aria-hidden="true"></i></div><div class="ct">Debt-to-equity ratio</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">1.30x</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">2.62x</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:49.6%"></div></div><div class="bt"><div class="bf bf25" style="width:100%"></div></div><div class="blbl"><span>2023: 1.30</span><span>2025: 2.62</span></div></div>
+      <div class="cm cm-warn">Debt doubled relative to equity — aggressive borrowing strategy sharply increases exposure to interest rate risk and creditor pressure.</div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-lev"><i class="ti ti-chart-pie" aria-hidden="true"></i></div><div class="ct">Debt-to-total assets</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">56.5%</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">72.4%</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:56.5%"></div></div><div class="bt"><div class="bf bf25" style="width:72.4%"></div></div><div class="blbl"><span>2023: 56.5%</span><span>2025: 72.4%</span></div></div>
+      <div class="cm cm-warn">Nearly 3/4 of assets financed by creditors — elevated structural risk with limited headroom for additional borrowing.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s6">
+  <div class="slide-tag">Slide 6 — Financial leverage ratios (2/2)</div>
+  <div class="slide-title">Total capitalization ratio</div>
+  <div class="slide-sub">Proportion of long-term debt in the permanent capital structure</div>
+  <div class="ratio-grid" style="grid-template-columns:1fr">
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-lev"><i class="ti ti-building-bank" aria-hidden="true"></i></div><div class="ct">Total capitalization ratio</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">0.03</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">0.077</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:39%"></div></div><div class="bt"><div class="bf bf25" style="width:100%"></div></div><div class="blbl"><span>2023: 0.03</span><span>2025: 0.077</span></div></div>
+      <div class="cm">Slight increase in long-term debt reliance — ratio remains low, meaning the company still mainly depends on equity for its permanent capital. A moderate and manageable shift.</div>
+    </div>
+  </div>
+  <div style="margin-top:1rem;background:rgba(255,255,255,.03);border:0.5px solid rgba(255,255,255,.08);border-radius:12px;padding:1rem">
+    <div style="font-size:12px;color:#64748b;margin-bottom:.5rem;font-weight:500">Leverage summary — all three ratios</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px">
+      <div style="text-align:center"><div style="font-size:11px;color:#475569;margin-bottom:4px">D/E</div><div style="font-size:16px;font-weight:500;color:#E31E24">1.30 → 2.62</div><div style="font-size:11px;color:#f87171">+101.5%</div></div>
+      <div style="text-align:center"><div style="font-size:11px;color:#475569;margin-bottom:4px">D/Assets</div><div style="font-size:16px;font-weight:500;color:#E31E24">56.5% → 72.4%</div><div style="font-size:11px;color:#f87171">+15.9pp</div></div>
+      <div style="text-align:center"><div style="font-size:11px;color:#475569;margin-bottom:4px">Cap. Ratio</div><div style="font-size:16px;font-weight:500;color:#94a3b8">0.03 → 0.077</div><div style="font-size:11px;color:#94a3b8">Moderate</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s7">
+  <div class="slide-tag">Slide 7 — Coverage ratio</div>
+  <div class="slide-title">Interest coverage ratio</div>
+  <div class="slide-sub">EBIT / Interest expense — ability to service debt from operating earnings</div>
+  <div class="ratio-grid" style="grid-template-columns:1fr">
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-cov"><i class="ti ti-shield" aria-hidden="true"></i></div><div class="ct">Interest coverage ratio</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">11.26x</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">4.12x</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:100%"></div></div><div class="bt"><div class="bf bf25" style="width:36.6%"></div></div><div class="blbl"><span>2023: 11.26x</span><span>2025: 4.12x</span></div></div>
+      <div class="cm cm-warn">63% decline — debt servicing now consumes a far larger share of operating income. Financial flexibility is significantly reduced; coverage approaching caution zone below 3x.</div>
+    </div>
+  </div>
+  <div class="legend" style="margin-top:1rem"><div class="leg"><div class="leg-sq" style="background:#005696"></div>2023</div><div class="leg"><div class="leg-sq" style="background:#E31E24"></div>2025</div></div>
+  <div style="position:relative;width:100%;height:170px">
+    <canvas id="c7" role="img" aria-label="Bar chart: Interest coverage dropped from 11.26 in 2023 to 4.12 in 2025">2023: 11.26x, 2025: 4.12x</canvas>
+  </div>
+</div>
+
+<div class="slide" id="s8">
+  <div class="slide-tag">Slide 8 — Profitability ratios</div>
+  <div class="slide-title">Profit margins</div>
+  <div class="slide-sub">Gross profit margin &amp; net profit margin — revenue conversion efficiency</div>
+  <div class="ratio-grid">
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-gp"><i class="ti ti-coin" aria-hidden="true"></i></div><div class="ct">Gross profit margin</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">28.4%</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">19.4%</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:100%"></div></div><div class="bt"><div class="bf bf25" style="width:68.3%"></div></div><div class="blbl"><span>2023: 28.4%</span><span>2025: 19.4%</span></div></div>
+      <div class="cm cm-warn">9pp compression — rising input and production costs are squeezing margins. A structural concern if global commodity price pressures persist.</div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-np"><i class="ti ti-receipt" aria-hidden="true"></i></div><div class="ct">Net profit margin</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">6.5%</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">7.7%</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:84.4%"></div></div><div class="bt"><div class="bf bf25" style="width:100%"></div></div><div class="blbl"><span>2023: 6.5%</span><span>2025: 7.7%</span></div></div>
+      <div class="cm cm-ok">Positive signal — improved overall cost control and reduced overheads boosted bottom-line margins despite gross margin pressure. Management efficiency at work.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s9">
+  <div class="slide-tag">Slide 9 — Return ratios</div>
+  <div class="slide-title">Return on assets &amp; equity</div>
+  <div class="slide-sub">ROA &amp; ROE — how efficiently capital and assets generate returns</div>
+  <div class="ratio-grid">
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-roa"><i class="ti ti-chart-dots" aria-hidden="true"></i></div><div class="ct">Return on assets (ROA)</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">18.2%</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">14.5%</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:100%"></div></div><div class="bt"><div class="bf bf25" style="width:79.7%"></div></div><div class="blbl"><span>2023: 18.2%</span><span>2025: 14.5%</span></div></div>
+      <div class="cm cm-warn">Rapid asset expansion hasn't yet translated proportionately into earnings — assets are growing faster than profit generation. Efficiency diluted by new investments.</div>
+    </div>
+    <div class="card">
+      <div class="card-hdr"><div class="ci ci-roe"><i class="ti ti-trophy" aria-hidden="true"></i></div><div class="ct">Return on equity (ROE)</div></div>
+      <div class="rc"><div class="ry"><div class="ry-lbl">2023</div><div class="rv b23">41.8%</div></div><div class="ry"><div class="ry-lbl">2025</div><div class="rv b25">52.7%</div></div></div>
+      <div class="bw"><div class="bt"><div class="bf bf23" style="width:79.3%"></div></div><div class="bt"><div class="bf bf25" style="width:100%"></div></div><div class="blbl"><span>2023: 41.8%</span><span>2025: 52.7%</span></div></div>
+      <div class="cm cm-ok">Outstanding — shareholders earn 52.7 cents per EGP of equity invested. High ROE is partly amplified by leverage, but reflects genuinely strong value creation.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s10">
+  <div class="slide-tag">Slide 10 — Performance analysis</div>
+  <div class="slide-title">Strengths &amp; risks</div>
+  <div class="slide-sub">Overall financial performance commentary 2023 → 2025</div>
+  <div class="two">
+    <div class="str-card">
+      <div class="str-ttl"><i class="ti ti-thumb-up" aria-hidden="true"></i> Strengths</div>
+      <div class="li"><div class="dot-g"></div>Revenue surged 54.5% — from EGP 7.20B to EGP 11.12B</div>
+      <div class="li"><div class="dot-g"></div>Net profit up 81.5% — faster than revenue growth</div>
+      <div class="li"><div class="dot-g"></div>Net margin improved 6.5% → 7.7% despite cost headwinds</div>
+      <div class="li"><div class="dot-g"></div>Exceptional ROE of 52.7% — top-tier shareholder returns</div>
+      <div class="li"><div class="dot-g"></div>Export presence in 44+ countries — diversified revenue base</div>
+      <div class="li"><div class="dot-g"></div>Aggressive expansion into new markets and product categories</div>
+    </div>
+    <div class="ri-card">
+      <div class="ri-ttl"><i class="ti ti-alert-triangle" aria-hidden="true"></i> Areas of concern</div>
+      <div class="li"><div class="dot-r"></div>Acid-test ratio at 0.36 — dangerously low, short-term solvency risk</div>
+      <div class="li"><div class="dot-r"></div>D/E doubled to 2.62x — heavy reliance on borrowed capital</div>
+      <div class="li"><div class="dot-r"></div>72.4% of assets now creditor-financed — limited borrowing headroom</div>
+      <div class="li"><div class="dot-r"></div>Gross margin compressed 9pp — structural production cost pressure</div>
+      <div class="li"><div class="dot-r"></div>Interest coverage fell from 11.26x to 4.12x — debt burden rising</div>
+      <div class="li"><div class="dot-r"></div>ROA declined 18.2% → 14.5% — expansion diluting asset efficiency</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" id="s11">
+  <div class="slide-tag">Slide 11 — Strategic conclusion</div>
+  <div class="slide-title">Aggressive growth via debt</div>
+  <div class="slide-sub">Strategic narrative — what the numbers tell us</div>
+  <div class="concl-grid">
+    <div class="concl-card"><div class="concl-lbl"><i class="ti ti-trending-up" style="font-size:14px" aria-hidden="true"></i> Revenue growth</div><div class="concl-val">+54.5%</div><div class="concl-trend up">EGP 7.20B → 11.12B</div></div>
+    <div class="concl-card"><div class="concl-lbl"><i class="ti ti-cash" style="font-size:14px" aria-hidden="true"></i> Profit growth</div><div class="concl-val">+81.5%</div><div class="concl-trend up">EGP 470.7M → 854.2M</div></div>
+    <div class="concl-card"><div class="concl-lbl"><i class="ti ti-scale" style="font-size:14px" aria-hidden="true"></i> Leverage shift</div><div class="concl-val">D/E 2.62x</div><div class="concl-trend dn">Up from 1.30x — doubled</div></div>
+    <div class="concl-card"><div class="concl-lbl"><i class="ti ti-droplet" style="font-size:14px" aria-hidden="true"></i> Liquidity risk</div><div class="concl-val">ATR 0.36</div><div class="concl-trend dn">Down from 0.79 — critical</div></div>
+  </div>
+  <div style="background:rgba(255,255,255,.04);border:0.5px solid rgba(255,255,255,.1);border-radius:12px;padding:1rem;font-size:13px;color:#94a3b8;line-height:1.7">
+    Obour Land is executing a classic high-growth, debt-funded expansion play. The strategy has delivered exceptional top-line and shareholder returns in a short period. However, the cost is compressed liquidity and elevated leverage. Future performance hinges on the company's ability to stabilize its capital structure, recover gross margins, and convert its asset base into proportionate earnings before debt servicing becomes a critical constraint.
+  </div>
+</div>
+
+<div class="slide" id="s12">
+  <div class="slide-tag">Slide 12 — Investment recommendation</div>
+  <div class="slide-title">Verdict: Conditional Buy</div>
+  <div class="slide-sub">For growth-oriented investors with moderate-to-high risk tolerance and a 3–5 year horizon</div>
+  <div class="verdict-box">
+    <div class="vttl"><i class="ti ti-check-circle" aria-hidden="true"></i> Investment rationale</div>
+    <div class="vbody">Strong revenue momentum (+54.5%), explosive profit growth (+81.5%), and outstanding ROE (52.7%) make a compelling bull case. Expanding export footprint (44+ countries) and product diversification support long-term growth. Management has demonstrated effective cost control at the net margin level.</div>
+  </div>
+  <div class="ri-card" style="margin-bottom:1rem">
+    <div class="ri-ttl"><i class="ti ti-alert-circle" aria-hidden="true"></i> Key risk factors</div>
+    <div class="li"><div class="dot-r"></div>Acid-test ratio (0.36) — indicates real short-term cash flow vulnerability</div>
+    <div class="li"><div class="dot-r"></div>High leverage (D/E = 2.62x) — rising exposure to rate changes and refinancing risk</div>
+    <div class="li"><div class="dot-r"></div>Gross margin decline (-9pp) — persistent cost pressure threatens profitability</div>
+  </div>
+  <div style="font-size:12px;color:#64748b;margin-bottom:.5rem;font-weight:500">Monitoring points</div>
+  <div class="monitor-grid">
+    <div class="mon"><i class="ti ti-droplet" aria-hidden="true"></i>Acid-test ratio trend</div>
+    <div class="mon"><i class="ti ti-coin" aria-hidden="true"></i>Gross margin stabilization</div>
+    <div class="mon"><i class="ti ti-shield" aria-hidden="true"></i>Interest coverage &gt; 3.5x</div>
+  </div>
+</div>
+
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn" onclick="navigate(-1)" disabled><i class="ti ti-arrow-left" aria-hidden="true"></i> Previous</button>
+  <div class="counter">
+    <div class="dot-row" id="dots"></div>
+    <span id="counterTxt">Slide 1 of 12</span>
+  </div>
+  <button class="nav-btn" id="nextBtn" onclick="navigate(1)">Next <i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const TOTAL=12;
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const dotsEl=document.getElementById('dots');
+const counterEl=document.getElementById('counterTxt');
+const prevBtn=document.getElementById('prevBtn');
+const nextBtn=document.getElementById('nextBtn');
+let charts={};
+
+for(let i=0;i<TOTAL;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.setAttribute('aria-label','Slide '+(i+1));
+  d.onclick=(()=>{const idx=i;return()=>goTo(idx);})();
+  dotsEl.appendChild(d);
+}
+
+function goTo(idx){
+  slides[cur].classList.remove('active','fade-in');
+  slides[cur].style.display='none';
+  cur=idx;
+  slides[cur].style.display='flex';
+  void slides[cur].offsetWidth;
+  slides[cur].classList.add('active','fade-in');
+  updateNav();
+  setTimeout(()=>buildChart(cur),50);
+}
+
+function navigate(dir){goTo(cur+dir);}
+
+function updateNav(){
+  counterEl.textContent='Slide '+(cur+1)+' of '+TOTAL;
+  prevBtn.disabled=cur===0;
+  nextBtn.disabled=cur===TOTAL-1;
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+}
+
+const gc='rgba(255,255,255,0.07)';
+const tc='#64748b';
+
+function buildChart(idx){
+  if(charts[idx]) return;
+  if(idx===2){
+    charts[2]=new Chart(document.getElementById('c3'),{
+      type:'bar',
+      data:{
+        labels:['Revenue (EGP B)','Net Profit (EGP M ÷ 10)'],
+        datasets:[
+          {label:'2023',data:[7.20,47.07],backgroundColor:'#005696',borderRadius:5},
+          {label:'2025',data:[11.12,85.42],backgroundColor:'#E31E24',borderRadius:5}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(2)}}},
+        scales:{x:{ticks:{color:tc},grid:{color:gc}},y:{ticks:{color:tc},grid:{color:gc}}}
+      }
+    });
+  }
+  if(idx===6){
+    charts[6]=new Chart(document.getElementById('c7'),{
+      type:'bar',
+      data:{
+        labels:['Interest coverage ratio'],
+        datasets:[
+          {label:'2023',data:[11.26],backgroundColor:'#005696',borderRadius:5},
+          {label:'2025',data:[4.12],backgroundColor:'#E31E24',borderRadius:5}
+        ]
+      },
+      options:{responsive:true,maintainAspectRatio:false,
+        plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toFixed(2)+'x'}}},
+        scales:{x:{ticks:{color:tc},grid:{color:gc}},y:{ticks:{color:tc},grid:{color:gc},min:0,max:13}}
+      }
+    });
+  }
+}
+
+updateNav();
+</script>
